@@ -1,4 +1,4 @@
-# Nosheen Fatima — AI Engineer Portfolio
+# Nosheen Fatima : AI Engineer Portfolio
 
 A premium, AI-inspired portfolio built to feel like a modern AI product website — not a template. Dark by default, heavily animated, fully responsive, and deploy-ready.
 

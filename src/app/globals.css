@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #070a0f;
+  --foreground: #e8eff6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-void text-cloud font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-teal/25 text-cloud;
+  }
+
+  /* Consistent, visible keyboard focus across every interactive element */
+  :focus-visible {
+    @apply outline-none ring-2 ring-teal ring-offset-2 ring-offset-void rounded-md;
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b1017;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1f2a35;
+    border-radius: 999px;
+    border: 3px solid #0b1017;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #18d6c2;
+  }
+}
+
+@layer components {
+  /* Section kicker: small caps label with a teal tick */
+  .kicker {
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.28em] text-teal;
+  }
+  .kicker::before {
+    content: "";
+    @apply h-px w-8 bg-teal;
+  }
+
+  .card {
+    @apply rounded-2xl border border-edge bg-panel shadow-card;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 active:scale-[0.97];
+  }
+  .btn-primary {
+    @apply btn bg-teal text-void hover:shadow-glow hover:brightness-110;
+  }
+  .btn-outline {
+    @apply btn border border-edge bg-white/[0.02] text-cloud hover:border-teal hover:text-teal;
+  }
+
+  /* Gradient text used for accented headlines */
+  .text-gradient {
+    @apply bg-gradient-to-r from-teal via-teal-soft to-coral bg-clip-text text-transparent;
+  }
+
+  .link-underline {
+    @apply relative;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute -bottom-1 left-0 h-0.5 w-0 bg-teal transition-all duration-300;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  .container-px {
+    @apply px-6 sm:px-8 lg:px-12;
+  }
+  .section-py {
+    @apply py-20 md:py-28;
+  }
+  .display {
+    font-family: var(--font-display);
+  }
+  /* Glassmorphism panel */
+  .glass {
+    @apply border border-edge bg-white/[0.03] backdrop-blur-md;
+  }
+}
